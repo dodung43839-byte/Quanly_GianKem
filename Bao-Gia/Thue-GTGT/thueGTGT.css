@@ -336,21 +336,22 @@ body {
     font-size: 12px;
   }
 }
-/* =================================================
-   BỐ TRÍ THUẾ SUẤT VÀ TIỀN THUẾ CÙNG HÀNG
-================================================= */
-
+/* BỐ TRÍ THUẾ SUẤT VÀ TIỀN THUẾ */
 .khu-vuc-tong {
   display: grid !important;
   grid-template-columns: 1fr 1fr;
-  align-items: start;
+  grid-template-rows: repeat(3, auto);
+  column-gap: 12px;
+  row-gap: 2px !important;
+  align-items: center;
 }
 
-/* Thuế suất nằm ngang hàng với tiền thuế */
+/* Thuế suất */
 .khu-vuc-tong .thue-suat {
   grid-column: 1;
   grid-row: 2;
   align-self: center;
+  line-height: 1.3;
 }
 
 /* Cho các dòng tiền tham gia cùng lưới */
@@ -375,6 +376,19 @@ body {
   grid-column: 2;
   grid-row: 3;
 }
+
+/* Khoảng cách từng dòng tiền */
+.khu-vuc-tong .cac-khoan-tien > div {
+  margin: 0 !important;
+  line-height: 1.3 !important;
+  padding: 4px 0 !important;
+}
+/* Điều chỉnh khoảng cách dòng khu vực tổng tiền */
+.khu-vuc-tong .thue-suat,
+.khu-vuc-tong .cac-khoan-tien > div {
+  line-height: 1, 3 !important;
+}
+
 /* CĂN GIỮA CỘT STT */
 table th:nth-child(1),
 table td:nth-child(1) {
