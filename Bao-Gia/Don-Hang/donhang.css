@@ -43,8 +43,8 @@ body {
   left: 2mm;
 }
 .logo-box img {
-  max-width: 45mm;
-  max-height: 55mm;
+  max-width: 40mm;
+  max-height: 50mm;
   object-fit: contain;
   top: 10mm;
 }
