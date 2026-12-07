@@ -247,7 +247,7 @@ body {
 .trang-thai-hoa-don {
   width: fit-content;
   max-width: 85%;
-  margin: auto ;
+  margin: 0 auto ;
   padding: 2mm 8mm;
   border: 1px solid #d77;
   color: #d77;
