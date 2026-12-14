@@ -470,8 +470,8 @@ body {
 }
 /* THU NHỎ CON DẤU */
 .stamp {
-  width: 34mm !important;
-  height: 34mm !important;
+  width: 43mm !important;
+  height: 33mm !important;
   object-fit: contain;
   top: -2mm;
 }
