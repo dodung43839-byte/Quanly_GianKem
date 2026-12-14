@@ -361,8 +361,8 @@ body {
 }
 .stamp {
   position: absolute;
-  width: 43mm;
-  height: 33mm;
+  width: 34mm;
+  height: 34mm;
   object-fit: contain;
   left: 2mm;
   top: 12mm;
@@ -470,8 +470,8 @@ body {
 }
 /* THU NHỎ CON DẤU */
 .stamp {
-  width: 43mm !important;
-  height: 33mm !important;
+  width: 34mm !important;
+  height: 34mm !important;
   object-fit: contain;
   top: -2mm;
 }
