@@ -420,12 +420,12 @@ body {
 }
 /* THU HẸP KHOẢNG CÁCH CON DẤU VÀ CHỮ KÝ */
 .sign-line {
-  margin-top: -17mm !important;
+  margin-top: -18mm !important;
   margin-bottom: 1mm !important;
 }
 
 .director-name {
-  margin-top: -17mm !important;
+  margin-top: -18mm !important;
 }
 /* TĂNG CỠ CHỮ PHẦN GHI CHÚ */
 .notes,
@@ -470,7 +470,7 @@ body {
   height: 40mm !important;
   object-fit: contain;
   left: 5mm !important;
-  top: -12mm !important;
+  top: -7mm !important;
 }
 /* ĐẨY TÊN CÔNG TY XUỐNG DƯỚI */
 .company h1 {
