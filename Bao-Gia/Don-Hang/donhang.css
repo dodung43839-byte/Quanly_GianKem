@@ -425,12 +425,12 @@ body {
 }
 /* THU HẸP KHOẢNG CÁCH CON DẤU VÀ CHỮ KÝ */
 .sign-line {
-  margin-top: -15mm !important;
+  margin-top: -20mm !important;
   margin-bottom: 1mm !important;
 }
 
 .director-name {
-  margin-top: -15mm !important;
+  margin-top: -20mm !important;
 }
 /* TĂNG CỠ CHỮ PHẦN GHI CHÚ */
 .notes,
@@ -470,10 +470,12 @@ body {
 }
 /* THU NHỎ CON DẤU */
 .stamp {
+  position: relative !important;
   width: 40mm !important;
   height: 40mm !important;
   object-fit: contain;
-  top: -2mm;
+  left: 5mm !important;
+  top: -10mm !important;
 }
 /* ĐẨY TÊN CÔNG TY XUỐNG DƯỚI */
 .company h1 {
