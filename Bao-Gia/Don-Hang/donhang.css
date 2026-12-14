@@ -361,8 +361,8 @@ body {
 }
 .stamp {
   position: absolute;
-  width: 34mm;
-  height: 34mm;
+  width: 40mm;
+  height: 40mm;
   object-fit: contain;
   left: 2mm;
   top: 12mm;
@@ -425,7 +425,7 @@ body {
 }
 /* THU HẸP KHOẢNG CÁCH CON DẤU VÀ CHỮ KÝ */
 .sign-line {
-  margin-top: -5mm !important;
+  margin-top: -10mm !important;
   margin-bottom: 1mm !important;
 }
 
@@ -470,8 +470,8 @@ body {
 }
 /* THU NHỎ CON DẤU */
 .stamp {
-  width: 34mm !important;
-  height: 34mm !important;
+  width: 40mm !important;
+  height: 40mm !important;
   object-fit: contain;
   top: -2mm;
 }
