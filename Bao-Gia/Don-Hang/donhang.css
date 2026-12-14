@@ -424,8 +424,11 @@ body {
   margin-bottom: 1mm !important;
 }
 
+/* ĐẨY TÊN GIÁM ĐỐC LÊN TRÊN */
 .director-name {
-  margin-top: -14mm !important;
+  position: relative !important;
+  top: -14mm !important;
+  margin-top: 0 !important;
 }
 /* TĂNG CỠ CHỮ PHẦN GHI CHÚ */
 .notes,
