@@ -420,12 +420,12 @@ body {
 }
 /* THU HẸP KHOẢNG CÁCH CON DẤU VÀ CHỮ KÝ */
 .sign-line {
-  margin-top: -18mm !important;
+  margin-top: -12mm !important;
   margin-bottom: 1mm !important;
 }
 
 .director-name {
-  margin-top: -18mm !important;
+  margin-top: -12mm !important;
 }
 /* TĂNG CỠ CHỮ PHẦN GHI CHÚ */
 .notes,
