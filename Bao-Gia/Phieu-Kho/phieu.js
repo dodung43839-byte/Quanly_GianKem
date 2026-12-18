@@ -92,27 +92,45 @@ document.addEventListener("DOMContentLoaded", function () {
   // =================================================
 
   // LẤY NGÀY HIỆN TẠI
+ function layNgayLapPhieu() {
+  const d = new Date();
 
-  function layNgayLapPhieu() {
-    const homNay = new Date();
+  return (
+    "Ngày(Date) " +
+    String(d.getDate()).padStart(2, "0") +
+    " Tháng(Month) " +
+    String(d.getMonth() + 1).padStart(2, "0") +
+    " Năm(Year) " +
+    d.getFullYear()
+  );
+}
 
-    const ngay = String(homNay.getDate()).padStart(2, "0");
+// LẤY NGÀY TỪ BÁO GIÁ
+function dinhDangNgayBaoGia(ngay) {
+  if (!ngay) return layNgayLapPhieu();
 
-    const thang = String(homNay.getMonth() + 1).padStart(2, "0");
+  const parts = ngay.split("-");
+  if (parts.length !== 3) return layNgayLapPhieu();
 
-    const nam = homNay.getFullYear();
+  
+  const [ngaySo, thangSo, namSo] = parts;
 
-    return (
-      "Ngày(Date) " + ngay + " Tháng(Month) " + thang + " Năm(Year) " + nam
-    );
-  }
+  return (
+    "Ngày(Date) " + ngaySo +
+    " Tháng(Month) " + thangSo +
+    " Năm(Year) " + namSo
+  );
+}
 
-  phieuGanText("ngayLap", layNgayLapPhieu());
+const ngayTuBaoGia = sessionStorage.getItem("ngayLapPhieuXuatKho");
 
-  // QUYỂN SỐ VÀ PHIẾU SỐ
-
-  phieuGanText("quyenSo", "10");
-  phieuGanText("soPhieu", "00045");
+phieuGanText("ngayLap", dinhDangNgayBaoGia(ngayTuBaoGia));
+phieuGanText("quyenSo", "10");
+ 
+ 
+   
+   
+   phieuGanText("soPhieu", "00045");
 
   // THÔNG TIN KHÁCH HÀNG
   // Sẽ nhận từ trang báo giá
