@@ -481,7 +481,9 @@ body {
 .ky-ten {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-text-align: center;
+  width: 100%;
+  margin-top: -2mm;
+   text-align: center;
 }
 
 .ky-ten > div {
