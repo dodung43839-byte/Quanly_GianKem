@@ -775,7 +775,13 @@ document.addEventListener("DOMContentLoaded", function () {
       "dienThoaiPhieuXuatKho",
       dienThoai ? dienThoai.value.trim() : "",
     );
+// LẤY NGÀY LẬP TỪ BÁO GIÁ
+const ngayLap = document.getElementById("ngayLap");
 
+sessionStorage.setItem(
+  "ngayLapPhieuXuatKho",
+  ngayLap ? ngayLap.value.trim() : "",
+);
     // =====================================================
     // 4. XÓA IFRAME CŨ NẾU CÓ
     // =====================================================
