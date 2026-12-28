@@ -469,11 +469,11 @@ body {
 /* THU NHỎ CON DẤU */
 .stamp {
   position: relative !important;
-  width: 41mm !important;
-  height: 41mm !important;
+  width: 40mm !important;
+  height: 40mm !important;
   object-fit: contain;
   left: 5mm !important;
-  top: -5mm !important;
+  top: -3mm !important;
 }
 /* ĐẨY TÊN CÔNG TY XUỐNG DƯỚI */
 .company h1 {
