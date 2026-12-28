@@ -1,0 +1,689 @@
+/* ==========================================================
+   PHIẾU XUẤT KHO - GIAO DIỆN HIỆN ĐẠI, TRUNG TÍNH
+   Giữ nguyên các selector/data-field để tương thích phieu.js
+   ========================================================== */
+:root {
+  --navy: #304e58;
+  --navy-deep: #223b43;
+  --teal: #58777c;
+  --ink: #263238;
+  --muted: #68777b;
+  --line: #cbd5d7;
+  --line-soft: #e2e8e9;
+  --paper: #ffffff;
+  --soft: #f3f6f6;
+  --accent: #a99570;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 16px 10px 28px;
+  color: var(--ink);
+  background: #edf0f1;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 16px;
+}
+.phieu-buttons {
+  width: 190mm;
+  margin: 0 auto 12px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.phieu-buttons button {
+  border: 1px solid var(--navy);
+  border-radius: 4px;
+  padding: 9px 16px;
+  color: #fff;
+  background: var(--navy);
+  font: 600 14px Arial, sans-serif;
+  letter-spacing: .35px;
+  cursor: pointer;
+}
+.phieu-buttons button:last-child { color: var(--navy); background: #fff; }
+.phieu-buttons button:hover { filter: brightness(.94); }
+.phieu-buttons button:disabled { opacity: .65; cursor: wait; }
+
+#vungTaoPhieu {
+  position: relative;
+  z-index: 1;
+  width: 190mm;
+  margin: 0 auto;
+  color: var(--ink);
+  background: var(--paper);
+}
+#vungTaoPhieu, #vungTaoPhieu * { box-sizing: border-box; }
+#vungTaoPhieu .phieu {
+  position: relative;
+  width: 190mm;
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 5mm 5mm 4mm;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #bdc9cb;
+  box-shadow: 0 8px 26px rgba(33, 52, 58, .10);
+}
+.top-rule {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2mm;
+  background: linear-gradient(90deg, var(--navy-deep) 0 84%, var(--accent) 84%);
+}
+
+/* ĐẦU TRANG: LOGO - THÔNG TIN CÔNG TY - CON DẤU */
+#vungTaoPhieu .dau-trang {
+  position: relative;
+  display: grid;
+  grid-template-columns: 39mm minmax(0, 1fr) 31mm;
+  align-items: center;
+  gap: 3mm;
+  width: 100%;
+  height: 34mm;
+  min-height: 34mm;
+  margin: 0;
+  padding: 1.5mm 1mm 2.5mm;
+  border-bottom: 1.5px solid var(--navy);
+}
+#vungTaoPhieu .logo {
+  grid-column: 1;
+  grid-row: 1;
+  display: block;
+  width: 37mm;
+  height: 29mm;
+  max-width: 100%;
+  object-fit: contain;
+  justify-self: center;
+}
+#vungTaoPhieu .thong-tin-cty {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  font-weight: normal;
+}
+#vungTaoPhieu .ten-cty {
+  position: static;
+  width: auto;
+  color: var(--navy-deep);
+  font-size: 18px;
+  line-height: 1.18;
+  font-weight: bold;
+  letter-spacing: .15px;
+}
+#vungTaoPhieu .ten-cty-en {
+  position: static;
+  width: auto;
+  margin-top: .7mm;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.15;
+  font-style: italic;
+}
+#vungTaoPhieu .dia-chi-cty {
+  position: static;
+  width: auto;
+  margin-top: 1mm;
+  color: #465459;
+  font-size: 13.5px;
+  line-height: 1.2;
+}
+#vungTaoPhieu .con-dau {
+  grid-column: 3;
+  grid-row: 1;
+  position: static;
+  display: block;
+  width: 29mm;
+  height: 29mm;
+  object-fit: contain;
+  justify-self: center;
+  align-self: center;
+}
+
+/* TIÊU ĐỀ - NGÀY - SỐ PHIẾU */
+#vungTaoPhieu .title-area {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 42mm;
+  align-items: center;
+  gap: 4mm;
+  margin: 3mm 0 2.5mm;
+}
+#vungTaoPhieu .title-copy { text-align: center; }
+#vungTaoPhieu .title-kicker {
+  color: var(--muted);
+  font: 600 10px Arial, sans-serif;
+  letter-spacing: 1.8px;
+}
+#vungTaoPhieu .tieu-de-phieu {
+  margin: 1mm 0 1.2mm;
+  padding: 0 0 1.5mm;
+  border-bottom: 1px solid var(--line);
+  color: var(--navy-deep);
+  text-align: center;
+  font-size: 29px;
+  line-height: 1.1;
+  font-weight: bold;
+  letter-spacing: .8px;
+}
+#vungTaoPhieu .ngay-phieu {
+  margin: 0;
+  padding: 0;
+  color: #465459;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.2;
+  font-weight: bold;
+  font-style: italic;
+}
+#vungTaoPhieu .so-phieu {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1.5mm;
+  width: 42mm;
+  margin: 0;
+  padding: 2mm 2.5mm;
+  border: 1px solid #aebfc2;
+  border-radius: 2mm;
+  background: var(--soft);
+}
+#vungTaoPhieu .quyen-so,
+#vungTaoPhieu .phieu-so {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2mm;
+  width: 100%;
+  margin: 0;
+  color: var(--ink);
+  text-align: left;
+  font-size: 13.5px;
+  font-weight: bold;
+}
+#vungTaoPhieu .quyen-so b {
+  color: var(--navy-deep);
+  font-size: 15px;
+}
+#vungTaoPhieu .phieu-so { color: var(--ink); }
+#soPhieuXuatKho {
+  width: 19mm;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid #aebfc2;
+  outline: none;
+  background: transparent;
+  color: var(--navy-deep);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: bold;
+  text-align: right;
+}
+
+/* THÔNG TIN KHÁCH HÀNG */
+#vungTaoPhieu .thong-tin-khach {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  margin: 2mm 0 3mm;
+  border: 1px solid #b9c9cb;
+  border-radius: 2mm;
+  overflow: hidden;
+  background: #fff;
+  font-size: 14px;
+  font-weight: normal;
+}
+#vungTaoPhieu .thong-tin-khach > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.7mm;
+  min-width: 0;
+  min-height: 8mm;
+  padding: 2mm 2.5mm;
+  border-right: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+  line-height: 1.3;
+}
+#vungTaoPhieu .thong-tin-khach > div:nth-child(odd) { border-right: 0; }
+#vungTaoPhieu .thong-tin-khach > div:nth-last-child(-n+2) { border-bottom: 0; }
+#vungTaoPhieu .thong-tin-khach .customer-name { grid-column: 1 / -1; }
+#vungTaoPhieu .field-icon {
+  flex: 0 0 5mm;
+  color: var(--teal);
+  font-size: 15px;
+  text-align: center;
+}
+#vungTaoPhieu .thong-tin-khach strong {
+  flex: 0 0 auto;
+  color: var(--navy-deep);
+  font-size: 13.5px;
+}
+#vungTaoPhieu .field-value {
+  min-width: 0;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: normal;
+  overflow-wrap: anywhere;
+}
+
+/* BẢNG HÀNG HÓA */
+#vungTaoPhieu .bang-phieu {
+  width: 100%;
+  margin: 0;
+  border: 1px solid #82979b;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 14px;
+}
+#vungTaoPhieu .bang-phieu th {
+  padding: 2.3mm 1mm;
+  border: 1px solid #82979b;
+  background: var(--navy);
+  color: #fff;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 13.5px;
+  line-height: 1.15;
+  letter-spacing: .2px;
+}
+#vungTaoPhieu .bang-phieu .english-head th {
+  padding: 1mm;
+  background: #e9eff0;
+  color: #607176;
+  font-size: 11.5px;
+  font-weight: normal;
+}
+#vungTaoPhieu .bang-phieu td {
+  height: 10mm;
+  padding: 2mm 1.5mm;
+  border: 1px solid #aebdc0;
+  color: var(--ink);
+  text-align: center;
+  vertical-align: middle;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+#vungTaoPhieu .bang-phieu td.ten-hang {
+  color: var(--ink);
+  text-align: left;
+  font-size: 14.5px;
+  font-weight: bold;
+}
+#vungTaoPhieu .bang-phieu td.bang-chu {
+  color: #485b60;
+  text-align: left;
+  font-size: 13.5px;
+  font-weight: normal;
+  font-style: italic;
+  text-transform: capitalize;
+}
+#vungTaoPhieu .cot-ten-hang { width: 37%; }
+#vungTaoPhieu .cot-dvt { width: 12%; }
+#vungTaoPhieu .cot-so-luong { width: 13%; }
+#vungTaoPhieu .cot-thuc-nhan { width: 15%; }
+#vungTaoPhieu .cot-bang-chu { width: 23%; }
+
+/* GHI CHÚ */
+#vungTaoPhieu .ghi-chu {
+  display: block;
+  width: 100%;
+  margin: 3mm 0 0;
+  padding: 2mm 2.5mm 1.5mm;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: #fff;
+  font-size: 14px;
+  font-style: normal;
+  line-height: 1.4;
+}
+#vungTaoPhieu .note-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5mm;
+  margin-bottom: 1.5mm;
+  color: var(--navy-deep);
+  font-size: 14.5px;
+}
+#vungTaoPhieu .note-heading span { color: var(--accent); }
+#vungTaoPhieu .note-heading em {
+  color: var(--muted);
+  font-size: 11px;
+  font-style: normal;
+  letter-spacing: .8px;
+}
+#vungTaoPhieu .ghi-chu p {
+  margin: 1mm 0;
+  padding-left: 2mm;
+  border: 0;
+  color: #465358;
+  font-size: 13.5px;
+  font-style: italic;
+}
+
+/* CHỮ KÝ BA CỘT */
+#vungTaoPhieu .ky-ten {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  width: 100%;
+  margin: 2mm 0 0;
+  padding: 0;
+  border: 0;
+  text-align: center;
+}
+#vungTaoPhieu .ky-ten > div {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  min-height: 37mm;
+  padding: 2mm 1mm 0;
+  border: 0;
+  font-family: "Times New Roman", Times, serif;
+  text-align: center;
+}
+#vungTaoPhieu .signature-role {
+  color: var(--navy-deep);
+  font-size: 15px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+#vungTaoPhieu .signature-hint {
+  margin-top: 1mm;
+  color: var(--muted);
+  font-size: 12px;
+  font-style: italic;
+}
+#vungTaoPhieu .ky-ten img {
+  display: block;
+  width: 37mm;
+  height: 25mm;
+  margin: 1mm auto 0;
+  object-fit: contain;
+}
+.bottom-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 4mm;
+  margin-top: 1mm;
+  padding-top: 1.5mm;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font: 600 9px Arial, sans-serif;
+  letter-spacing: .8px;
+}
+
+/* MÀN HÌNH NHỎ */
+@media screen and (max-width: 760px) {
+  body { padding: 8px 5px 20px; }
+  #vungTaoPhieu { margin-left: 0; margin-right: 0; }
+  .phieu-buttons { margin-left: 0; margin-right: 0; }
+}
+
+/* IN / XUẤT PDF A4 */
+@media print {
+  @page { size: A4 portrait; margin: 8mm; }
+  body { padding: 0; margin: 0; background: #fff; }
+  .phieu-buttons { display: none !important; }
+  #vungTaoPhieu { width: 190mm; margin: 0 auto; }
+  #vungTaoPhieu .phieu {
+    width: 190mm;
+    padding: 4mm 4mm 3mm;
+    border: 0;
+    box-shadow: none;
+    overflow: visible;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  #vungTaoPhieu .thong-tin-khach,
+  #vungTaoPhieu .bang-phieu,
+  #vungTaoPhieu .ghi-chu,
+  #vungTaoPhieu .ky-ten { break-inside: avoid; }
+  #vungTaoPhieu .bang-phieu td { height: 9mm; }
+}
+
+
+/* ==========================================================
+   ĐIỀU CHỈNH THEO YÊU CẦU: TIÊU ĐỀ GIỮ TÂM - 4 DÒNG THÔNG TIN - STT TỰ ĐỘNG
+   ========================================================== */
+/* Tiêu đề và ngày luôn căn giữa theo toàn bộ khổ phiếu; khung số phiếu nằm độc lập bên phải. */
+#vungTaoPhieu .title-area {
+  position: relative;
+  display: block;
+  min-height: 22mm;
+  margin: 3mm 0 2.5mm;
+  padding: 0;
+}
+#vungTaoPhieu .title-copy {
+  display: block;
+  width: 100%;
+  padding: 0 2mm;
+  text-align: center;
+}
+#vungTaoPhieu .tieu-de-phieu {
+  width: 100%;
+  margin: 0 0 1.2mm;
+  text-align: center;
+}
+#vungTaoPhieu .ngay-phieu {
+  width: 100%;
+  text-align: center;
+}
+#vungTaoPhieu .so-phieu {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  width: 35mm;
+  padding: 1.5mm 2mm;
+  gap: 1mm;
+  background: rgba(243, 246, 246, .96);
+}
+#vungTaoPhieu .quyen-so,
+#vungTaoPhieu .phieu-so {
+  font-size: 12.5px;
+}
+#soPhieuXuatKho { width: 16mm; font-size: 14px; }
+
+/* Thông tin khách hàng xếp thành đủ 4 dòng riêng biệt. */
+#vungTaoPhieu .thong-tin-khach {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+#vungTaoPhieu .thong-tin-khach > div,
+#vungTaoPhieu .thong-tin-khach > div:nth-child(odd),
+#vungTaoPhieu .thong-tin-khach > div:nth-last-child(-n+2) {
+  display: flex;
+  min-height: 7mm;
+  border-right: 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+#vungTaoPhieu .thong-tin-khach > div:last-child { border-bottom: 0; }
+#vungTaoPhieu .thong-tin-khach .customer-name { grid-column: auto; }
+
+/* Cột STT mới, đánh số tự động từ JavaScript. */
+#vungTaoPhieu .cot-stt { width: 7%; }
+#vungTaoPhieu .cot-ten-hang { width: 32%; }
+#vungTaoPhieu .cot-dvt { width: 11%; }
+#vungTaoPhieu .cot-so-luong { width: 12%; }
+#vungTaoPhieu .cot-thuc-nhan { width: 14%; }
+#vungTaoPhieu .cot-bang-chu { width: 24%; }
+#vungTaoPhieu .bang-phieu th:first-child,
+#vungTaoPhieu .bang-phieu td:first-child {
+  text-align: center;
+  font-weight: bold;
+}
+@media print {
+  #vungTaoPhieu .title-area { min-height: 20mm; }
+  #vungTaoPhieu .so-phieu { width: 35mm; }
+}
+
+
+/* TĂNG NHẸ FONT THÔNG TIN NGƯỜI MUA VÀ THÊM DẤU PHÂN CÁCH */
+#vungTaoPhieu .thong-tin-khach > div {
+  gap: 2mm;
+  padding: 2.2mm 2.5mm;
+  min-height: 7.5mm;
+}
+#vungTaoPhieu .thong-tin-khach strong {
+  font-size: 14.5px;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+#vungTaoPhieu .thong-tin-khach strong::after {
+  content: ":";
+  display: inline-block;
+  margin-left: 1.5mm;
+  margin-right: 1mm;
+  color: var(--muted);
+}
+#vungTaoPhieu .field-value {
+  font-size: 15px;
+  line-height: 1.35;
+}
+#vungTaoPhieu .field-icon { font-size: 16px; }
+@media print {
+  #vungTaoPhieu .thong-tin-khach > div { min-height: 7.5mm; }
+  #vungTaoPhieu .thong-tin-khach strong { font-size: 14.5px; }
+  #vungTaoPhieu .field-value { font-size: 15px; }
+}
+
+/* ==========================================================
+   TỐI ƯU KHỔ A4: GIỮ BẢNG 8 DÒNG VÀ CHỮ KÝ TRÊN CÙNG 1 TRANG
+   ========================================================== */
+@media print {
+  @page { size: A4 portrait; margin: 5mm; }
+
+  html, body {
+    width: 200mm;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #vungTaoPhieu {
+    width: 200mm !important;
+    margin: 0 auto !important;
+  }
+
+  #vungTaoPhieu .phieu {
+    width: 200mm !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 2.5mm 3mm 2mm !important;
+    overflow: visible !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Thu gọn phần đầu trang và tiêu đề */
+  #vungTaoPhieu .dau-trang {
+    height: 27mm !important;
+    min-height: 27mm !important;
+    padding: 1mm 1mm 1.5mm !important;
+    grid-template-columns: 34mm minmax(0, 1fr) 25mm !important;
+    gap: 2mm !important;
+  }
+  #vungTaoPhieu .logo {
+    width: 32mm !important;
+    height: 24mm !important;
+  }
+  #vungTaoPhieu .con-dau {
+    width: 23mm !important;
+    height: 23mm !important;
+  }
+  #vungTaoPhieu .ten-cty { font-size: 17px !important; line-height: 1.08 !important; }
+  #vungTaoPhieu .dia-chi-cty { margin-top: .5mm !important; font-size: 12.5px !important; line-height: 1.1 !important; }
+
+  #vungTaoPhieu .title-area {
+    min-height: 0 !important;
+    margin: .8mm 0 .4mm !important;
+  }
+  #vungTaoPhieu .tieu-de-phieu {
+    margin: 0 0 .3mm !important;
+    padding-bottom: .3mm !important;
+    font-size: 26px !important;
+    line-height: 1 !important;
+  }
+  #vungTaoPhieu .ngay-phieu { font-size: 13px !important; line-height: 1.05 !important; }
+  #vungTaoPhieu .so-phieu { padding: 1mm 1.5mm !important; gap: .5mm !important; }
+
+  /* Bốn dòng thông tin khách hàng gọn hơn */
+  #vungTaoPhieu .thong-tin-khach {
+    margin: 1mm 0 1.5mm !important;
+  }
+  #vungTaoPhieu .thong-tin-khach > div {
+    min-height: 5.8mm !important;
+    padding: 1mm 2mm !important;
+    gap: 1.5mm !important;
+    line-height: 1.12 !important;
+  }
+  #vungTaoPhieu .thong-tin-khach strong { font-size: 13px !important; line-height: 1.1 !important; }
+  #vungTaoPhieu .field-value { font-size: 13.5px !important; line-height: 1.12 !important; }
+  #vungTaoPhieu .field-icon { font-size: 14px !important; }
+
+  /* Mỗi dòng hàng hóa thấp hơn, vẫn giữ chữ dễ đọc */
+  #vungTaoPhieu .bang-phieu {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    font-size: 13px !important;
+  }
+  #vungTaoPhieu .bang-phieu th {
+    padding: 1.3mm .8mm !important;
+    font-size: 12.5px !important;
+    line-height: 1.05 !important;
+  }
+  #vungTaoPhieu .bang-phieu .english-head th {
+    padding: .5mm !important;
+    font-size: 10px !important;
+    line-height: 1 !important;
+  }
+  #vungTaoPhieu .bang-phieu td {
+    height: 7mm !important;
+    padding: .8mm 1mm !important;
+    font-size: 13px !important;
+    line-height: 1.08 !important;
+  }
+  #vungTaoPhieu .bang-phieu td.ten-hang { font-size: 13.5px !important; }
+  #vungTaoPhieu .bang-phieu td.bang-chu { font-size: 12px !important; }
+
+  /* Ghi chú và chữ ký */
+  #vungTaoPhieu .ghi-chu {
+    margin: 1.5mm 0 0 !important;
+    padding: 1mm 2mm .5mm !important;
+    line-height: 1.12 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  #vungTaoPhieu .note-heading { margin-bottom: .5mm !important; font-size: 13px !important; }
+  #vungTaoPhieu .ghi-chu p {
+    margin: .5mm 0 !important;
+    font-size: 12px !important;
+    line-height: 1.1 !important;
+  }
+  #vungTaoPhieu .ky-ten {
+    margin: 1mm 0 0 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  #vungTaoPhieu .ky-ten > div {
+    min-height: 25mm !important;
+    padding: 1mm .5mm 0 !important;
+  }
+  #vungTaoPhieu .signature-role { font-size: 13px !important; line-height: 1.05 !important; }
+  #vungTaoPhieu .signature-hint { margin-top: .5mm !important; font-size: 10.5px !important; }
+  #vungTaoPhieu .ky-ten img {
+    width: 30mm !important;
+    height: 17mm !important;
+    margin: .5mm auto 0 !important;
+  }
+  #vungTaoPhieu .bottom-line {
+    margin-top: .5mm !important;
+    padding-top: .8mm !important;
+    font-size: 8px !important;
+  }
+}
