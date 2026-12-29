@@ -1,0 +1,571 @@
+/* PHIẾU ĐỀ NGHỊ TẠM ỨNG – BỐ CỤC THEO MẪU CHỨNG TỪ */
+* {
+  box-sizing: border-box;
+}
+html {
+  background: #e7e9ec;
+}
+body {
+  margin: 0;
+  padding: 18px;
+  color: #111;
+  background: linear-gradient(135deg, #eef0f2 0%, #dfe3e7 100%);
+  font:
+    17px/1.22 "Times New Roman",
+    Times,
+    serif;
+}
+.toolbar {
+  width: 210mm;
+  max-width: 100%;
+  margin: 0 auto 10px;
+  text-align: right;
+}
+.toolbar button {
+  padding: 8px 16px;
+  border: 1px solid #777;
+  border-radius: 3px;
+  background: #fff;
+  color: #111;
+  font: inherit;
+  cursor: pointer;
+}
+.toolbar button:hover {
+  background: #f1f1f1;
+}
+.page {
+  position: relative;
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  padding: 8mm 16mm 9mm;
+  background: #fff;
+  border: 0;
+  outline: 0;
+  box-shadow:
+    0 5px 18px rgba(25, 35, 45, 0.2),
+    0 1px 3px rgba(25, 35, 45, 0.12);
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8mm;
+  min-height: 27mm;
+  padding: 0 0 2mm;
+  border-bottom: 1px solid #c9c9c9;
+}
+.company {
+  width: 59%;
+  line-height: 1.18;
+}
+.company strong {
+  display: block;
+  color: #a32929;
+  font-size: 17px;
+  font-weight: bold;
+  line-height: 1.18;
+}
+.company p {
+  margin: 2mm 0 0;
+  font-size: 14px;
+  line-height: 1.18;
+  font-style: italic;
+}
+.form-code {
+  width: 39%;
+  text-align: center;
+  line-height: 1.18;
+}
+.form-code strong {
+  display: block;
+  font-size: 17px;
+}
+.form-code p {
+  margin: 1mm 0 0;
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.2;
+}
+.document-title {
+  margin: 2mm 0 3mm;
+  text-align: center;
+}
+.document-title h1 {
+  margin: 0;
+  font-size: 25px;
+  line-height: 1.2;
+  font-weight: bold;
+  color: #111;
+  letter-spacing: 0.2px;
+}
+.document-title p {
+  margin: 2mm 0 0;
+  padding: 1mm 0;
+  border-top: 1px solid #d2d2d2;
+  border-bottom: 1px solid #d2d2d2;
+  font-size: 15px;
+  font-weight: bold;
+  font-style: italic;
+}
+.inline-input,
+.recipient-input,
+.address-row input,
+.amount-input {
+  min-width: 0;
+  padding: 0 1mm;
+  border: 0;
+  border-bottom: 1px dotted #888;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  color: #111;
+  font: inherit;
+}
+.inline-input:focus,
+.recipient-input:focus,
+.address-row input:focus,
+.amount-input:focus {
+  border-bottom: 1px solid #555;
+  background: #fffdf3;
+}
+.order-number {
+  width: 34mm;
+  font-weight: bold;
+  font-style: italic;
+}
+.recipient {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  column-gap: 0;
+  margin: 1mm 0 0;
+  padding: 1mm 0;
+  border-bottom: 1px solid #d8d8d8;
+}
+.recipient-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5mm;
+  white-space: nowrap;
+  min-width: 22mm;
+}
+.recipient-label strong {
+  font-size: 17px;
+}
+.small-icon {
+  font-size: 17px;
+  font-weight: bold;
+}
+.recipient-input {
+  width: 100%;
+  padding: 1mm 0 1mm 0;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+.address-row {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  column-gap: 0;
+  margin: 0;
+  padding: 1.5mm 0;
+  border-bottom: 1px solid #d8d8d8;
+}
+.address-row strong {
+  font-size: 16px;
+  white-space: nowrap;
+}
+.address-row input {
+  width: 100%;
+  font-size: 16px;
+  font-weight: bold;
+}
+.basis {
+  margin-top: 1.5mm;
+  font-size: 16px;
+  font-style: italic;
+  font-weight: bold;
+}
+.basis p {
+  margin: 0 0 1.5mm;
+}
+.date-input {
+  width: 58mm;
+  font-size: 16px;
+  font-weight: bold;
+}
+.paragraph {
+  margin: 2mm 0;
+  padding: 1mm 0;
+  font-size: 16px;
+  font-weight: bold;
+  line-height: 1.2;
+  text-align: justify;
+}
+.amount-lines {
+  margin: 1mm 0 0;
+  border-top: 1px solid #d5d5d5;
+  border-bottom: 1px solid #d5d5d5;
+}
+.amount-row {
+  display: grid;
+  grid-template-columns: 55mm 1fr;
+  gap: 2mm;
+  align-items: center;
+  margin: 0;
+  padding: 1.5mm 1mm;
+  border-bottom: 1px solid #dedede;
+  font-size: 16px;
+  font-style: italic;
+}
+.amount-row:last-child {
+  border-bottom: 0;
+}
+.amount-row strong {
+  white-space: nowrap;
+  font-size: 16px;
+}
+.amount-input {
+  width: 100%;
+  min-height: 6mm;
+  padding: 0 2mm;
+  text-align: left;
+  font-size: 17px;
+  font-weight: bold;
+}
+.written-amount {
+  display: flex;
+  align-items: baseline;
+  gap: 2mm;
+  margin: 2mm 0;
+  font-size: 16px;
+  font-style: italic;
+}
+.written-amount strong {
+  flex: 0 0 auto;
+}
+.words-input {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+}
+.bank-details {
+  margin-top: 1mm;
+  font-size: 16px;
+  line-height: 1.25;
+  font-weight: bold;
+}
+.bank-details p {
+  margin: 0 0 1.5mm;
+}
+.bank-details strong {
+  font-size: 16px;
+}
+.bank-note {
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+  font-weight: bold;
+}
+.signature {
+  width: 100%;
+  margin-top: 5mm;
+  text-align: right;
+  line-height: 1.2;
+  padding-right: 1mm;
+}
+.signature > p {
+  margin: 0 0 1.5mm;
+  font-size: 16px;
+  font-weight: bold;
+}
+.signature > p strong {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1.5mm;
+  white-space: nowrap;
+}
+.signature-date {
+  width: 58mm;
+  margin: 0;
+  text-align: left;
+  font-size: 16px;
+  font-weight: bold;
+}
+.signature-company {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 82mm;
+  margin-left: auto;
+  margin-right: 0;
+  text-align: center;
+}
+.signature-company > strong:first-child {
+  display: block;
+  font-size: 13px;
+  line-height: 1.2;
+}
+.signature-company .representative {
+  margin-top: 2mm;
+  font-size: 16px;
+  font-weight: normal;
+}
+.signature-note {
+  margin: 1mm 0 0;
+  font-size: 13px;
+  font-style: italic;
+}
+.signature-stamp {
+  display: block;
+  width: 34mm;
+  height: 34mm;
+  margin: 1mm auto 0;
+  object-fit: contain;
+}
+.director {
+  align-self: stretch;
+  margin: 1mm 0 0;
+  text-align: right;
+  font-size: 16px;
+  font-weight: bold;
+}
+.director b {
+  font-style: italic;
+}
+@media screen and (max-width: 700px) {
+  body {
+    padding: 0;
+    background: #fff;
+    font-size: 15px;
+  }
+  .toolbar {
+    width: 100%;
+    margin: 0;
+    padding: 8px 10px;
+  }
+  .toolbar button {
+    width: 100%;
+  }
+  .page {
+    width: 100%;
+    min-height: auto;
+    padding: 6mm 9mm;
+    border: 0;
+    outline: 0;
+    box-shadow: none;
+  }
+  .header {
+    gap: 3mm;
+    min-height: 23mm;
+    padding-bottom: 2mm;
+  }
+  .company {
+    width: 59%;
+  }
+  .company strong {
+    font-size: 13px;
+  }
+  .company p,
+  .form-code p {
+    font-size: 11px;
+  }
+  .form-code {
+    width: 41%;
+  }
+  .form-code strong {
+    font-size: 13px;
+  }
+  .document-title {
+    margin: 2mm 0;
+  }
+  .document-title h1 {
+    font-size: 21px;
+  }
+  .document-title p {
+    font-size: 12px;
+    margin-top: 1.5mm;
+  }
+  .recipient,
+  .address-row {
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: 0;
+    padding: 1.5mm 0;
+  }
+  .recipient-label strong,
+  .address-row strong {
+    font-size: 13px;
+  }
+  .small-icon {
+    font-size: 14px;
+  }
+  .recipient-input {
+    font-size: 13px;
+  }
+  .address-row input {
+    font-size: 12px;
+  }
+  .basis {
+    font-size: 13px;
+  }
+  .basis p {
+    margin-bottom: 1mm;
+  }
+  .date-input {
+    width: 42mm;
+    font-size: 12px;
+  }
+  .paragraph {
+    font-size: 13px;
+    margin: 1.5mm 0;
+  }
+  .amount-row {
+    grid-template-columns: 46% minmax(0, 1fr);
+    gap: 1mm;
+    padding: 1.5mm 1mm;
+  }
+  .amount-row strong {
+    font-size: 13px;
+    white-space: normal;
+  }
+  .amount-input {
+    min-height: 7mm;
+    font-size: 14px;
+  }
+  .written-amount {
+    gap: 1mm;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .written-amount strong {
+    font-size: 12px;
+  }
+  .words-input {
+    font-size: 12px;
+  }
+  .bank-details,
+  .bank-details strong,
+  .bank-note {
+    font-size: 12.5px;
+  }
+  .bank-details p {
+    margin-bottom: 1mm;
+  }
+  .signature {
+    margin-top: 5mm;
+  }
+  .signature > p {
+    font-size: 13px;
+  }
+  .signature-date {
+    width: 43mm;
+    font-size: 13px;
+  }
+  .signature-company {
+    width: 67mm;
+  }
+  .signature-company > strong:first-child {
+    font-size: 10px;
+  }
+  .signature-company .representative {
+    font-size: 13px;
+  }
+  .signature-note {
+    font-size: 11px;
+  }
+  .signature-stamp {
+    width: 29mm;
+    height: 29mm;
+  }
+  .director {
+    font-size: 13px;
+  }
+}
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+@media print {
+  html,
+  body {
+    width: 210mm;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .toolbar {
+    display: none !important;
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0;
+    padding: 8mm 16mm 9mm;
+    border: 0;
+    outline: 0;
+    box-shadow: none;
+    overflow: hidden;
+  }
+  input {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+#phieuTamUng.dang-xuat-pdf {
+  width: 194mm !important;
+  max-width: 194mm !important;
+  min-width: 0 !important;
+  margin: 0 auto !important;
+  padding: 8mm 16mm 9mm !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none;
+}
+#phieuTamUng.dang-xuat-pdf * {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+#phieuTamUng.dang-xuat-pdf img {
+  height: auto;
+  object-fit: contain;
+}
+#phieuTamUng.dang-xuat-pdf .signature-stamp {
+  width: 42mm !important;
+  height: 42mm !important;
+  object-fit: contain !important;
+}
+#phieuTamUng.dang-xuat-pdf input#ngayLap {
+  font-family: "Times New Roman", Times, serif !important;
+  font-size: 14px !important;
+  font-weight: bold !important;
+  color: #000 !important;
+  width: 58mm !important;
+  margin: 0 !important;
+}
+/* Chỉnh ngày căn cứ khi xuất PDF */
+#phieuTamUng.dang-xuat-pdf .basis p {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  white-space: nowrap !important;
+  gap: 2mm !important;
+}
+
+#phieuTamUng.dang-xuat-pdf .basis .date-input {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: auto !important;
+  box-sizing: border-box !important;
+  font-size: 14px !important;
+}
+/* Tăng tiêu đề khi xuất PDF */
+#phieuTamUng.dang-xuat-pdf .document-title h1 {
+  font-size: 30px !important;
+  font-weight: bold !important;
+}
