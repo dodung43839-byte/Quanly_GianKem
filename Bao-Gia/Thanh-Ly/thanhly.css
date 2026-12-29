@@ -395,9 +395,9 @@ h1 {
 }
 /* CHỈ ĐẨY LOGO VÀ TÊN GIÁM ĐỐC KHI XUẤT PDF */
 .page.pdf-export .chu-ky .logo-thanh-ly {
-  transform: translateY(-35px) !important;
+  transform: translateY(-5px) !important;
 }
 
 .page.pdf-export .chu-ky .thong-tin-giam-doc {
-  transform: translateY(-35px) !important;
+  transform: translateY(-5px) !important;
 }
