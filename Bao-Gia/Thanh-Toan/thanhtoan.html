@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Phiếu thanh toán</title>
+
+    <link rel="stylesheet" href="thanhtoan.css" />
+    <style>
+      .ngay-chon {
+        font: inherit;
+        color: inherit;
+        border: 0;
+        background: transparent;
+        padding: 0;
+        max-width: 155px;
+        vertical-align: baseline;
+        cursor: pointer;
+      }
+      .ngay-in {
+        font: inherit;
+        color: inherit;
+      }
+
+      /* Tăng đồng đều 2px cho cả nội dung Căn cứ và ngày tháng. */
+      .thong-tin-khach p.can-cu {
+        font-size: calc(1em + 2px) !important;
+      }
+      .thong-tin-khach p.can-cu .ngay-chon,
+      .thong-tin-khach p.can-cu .ngay-in {
+        font-size: inherit !important;
+      }
+
+      @media print {
+        .ngay-chon::-webkit-calendar-picker-indicator { display: none; }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="toolbar">
+      <button id="btnXuatPDF" type="button">XUẤT PDF</button>
+      <button type="button" onclick="window.print()">IN PHIẾU</button>
+    </div>
+
+    <main id="vungThanhToan">
+      <section class="phieu">
+        <!-- PHẦN ĐẦU PHIẾU - BỐ CỤC THEO MẪU -->
+        <header class="dau-phieu">
+          <div class="thong-tin-cong-ty">
+            <h1 data-field="tenCongTy">
+              CÔNG TY CỔ PHẦN THIẾT BỊ XÂY DỰNG ĐÔNG DƯƠNG
+            </h1>
+            <!-- Giữ nguyên các trường dữ liệu để JavaScript hiện tại hoạt động -->
+            <p class="ten-en" data-field="tenCongTyEN">
+              Dong Duong Construction Equipment Joint Stock Company
+            </p>
+            <p data-field="diaChiCongTy">
+              ĐỊA CHỈ : 145 Tây Thạnh, Phường Tây Thạnh, TP.HCM
+            </p>
+            <p class="ma-so-thue">
+              MÃ SỐ THUẾ : 3702 433 881
+            </p>
+            <p class="dien-thoai-an" data-field="dienThoaiCongTy">
+              ĐIỆN THOẠI : 0986.007.646 (Hà Thị Thủy)
+            </p>
+          </div>
+          <div class="thong-tin-mau">
+            <strong>Mẫu số 05 - TT</strong>
+            <p>(Ban hành theo Thông tư số 133/2016/TT-BTC)</p>
+            <p>Ngày 26/08/2016 của Bộ Tài chính</p>
+          </div>
+        </header>
+
+        <!-- TIÊU ĐỀ PHIẾU -->
+        <div class="tieu-de">
+          <h2>ĐỀ NGHỊ THANH TOÁN</h2>
+
+          <p>
+            Số Đơn Hàng :
+            <strong data-field="soDonHang"></strong>
+          </p>
+
+          <p data-field="ngayLap" contenteditable="true" spellcheck="false" aria-label="Ngày lập phiếu - nhấn vào để sửa ngày"></p>
+        </div>
+
+        <!-- THÔNG TIN KHÁCH HÀNG -->
+        <!-- THÔNG TIN KHÁCH HÀNG -->
+        <section class="thong-tin-khach">
+          <p>
+            <strong>✦ Kính Gửi :</strong>
+            <span data-field="khachHang"></span>
+          </p>
+
+          <p>
+            <strong>✦ Địa chỉ:</strong>
+            <span data-field="diaChi"></span>
+          </p>
+
+          <p>
+            <strong>✦ Điện thoại:</strong>
+            <span data-field="dienThoai"></span>
+          </p>
+
+          <p class="can-cu">
+            - Căn cứ: Phiếu Báo Giá, Ngày
+            <input type="date" id="ngayBaoGia" class="ngay-chon" aria-label="Ngày báo giá">
+          </p>
+
+          <p class="can-cu">
+            - Căn cứ: Hợp Đồng Ký, Ngày
+            <input type="date" id="ngayHopDong" class="ngay-chon" aria-label="Ngày hợp đồng">
+          </p>
+
+          <p class="noi-dung-thanh-toan">
+            ✦ Nay đơn vị chúng tôi đề nghị Quý công ty thanh toán tiền mua hàng
+            có nội dung như sau:
+          </p>
+        </section>
+
+        <!-- BẢNG HÀNG HÓA -->
+        <section class="bang-hang">
+          <table>
+            <thead>
+              <tr>
+                <th>STT</th>
+                <th>Tên hàng hóa</th>
+                <th>ĐVT</th>
+                <th>Số lượng</th>
+                <th>Đơn giá</th>
+                <th>Thành tiền</th>
+              </tr>
+            </thead>
+
+            <tbody data-role="danhSachHang"></tbody>
+          </table>
+        </section>
+
+        <!-- PHẦN TỔNG KẾT TIỀN -->
+        <section class="tong-ket">
+          <div class="dong-tien">
+            <span>Tổng số tiền hàng:</span>
+            <strong data-field="tongTienHang"></strong>
+          </div>
+
+          <div class="dong-tien">
+            <span>Tiền thuế VAT:</span>
+            <strong data-field="tienVAT"></strong>
+          </div>
+
+          <div class="dong-tien tong-cong">
+            <span>Tổng số tiền thanh toán:</span>
+            <strong data-field="tongThanhToan"></strong>
+          </div>
+
+          <div class="dong-tien tam-ung">
+            <label for="tienTamUng">Tạm Ứng:</label>
+
+            <input
+              id="tienTamUng"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              placeholder="Nhập số tiền tạm ứng"
+            />
+          </div>
+
+          <div class="dong-tien con-lai">
+            <span>Số tiền còn lại phải thu:</span>
+            <strong data-field="tienConLai"></strong>
+          </div>
+        </section>
+
+        <!-- THÔNG TIN THANH TOÁN NGÂN HÀNG -->
+        <div class="thong-tin-chuyen-khoan">
+          <p class="de-nghi-thanh-toan">
+            Đề nghị quý công ty thanh toán trước 100% số tiền trên để chúng tôi
+            tiến hành giao hàng theo đúng thỏa thuận của 2 bên.
+          </p>
+
+          <p class="dong-chuyen-khoan dong-ten-tai-khoan">
+            <strong>- Tên Tài Khoản:</strong>
+            <span class="ten-tai-khoan">CÔNG TY CỔ PHẦN THIẾT BỊ XÂY DỰNG ĐÔNG DƯƠNG</span>
+          </p>
+
+          <p class="dong-chuyen-khoan dong-so-tai-khoan">
+            <span><strong>- Số Tài Khoản:</strong> 313 868</span>
+            <span><strong>Mở tại:</strong> Ngân hàng Á Châu ACB, Chi Nhánh Tân Chánh Hiệp, TP.HCM.</span>
+          </p>
+        </div>
+
+        <!-- PHẦN CHỮ KÝ -->
+        <div class="chu-ky">
+          <div class="chu-ky-ben">
+            <strong>KHÁCH HÀNG</strong>
+            <span>(Ký, ghi rõ họ tên)</span>
+          </div>
+
+          <div class="chu-ky-ben ben-cong-ty">
+            <strong>ĐẠI DIỆN CÔNG TY</strong>
+            <span>(Ký, ghi rõ họ tên)</span>
+            <div class="logo-wrap">
+              <img data-image="logo" alt="Logo công ty" />
+            </div>
+            <p class="thong-tin-giam-doc">
+              GIÁM ĐỐC : <em>Đỗ Anh Dũng</em>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- Thư viện xuất PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="../Don-Hang/PDF/PDFChung.js"></script>
+    <script src="thanhtoan.js" defer></script>
+  </body>
+</html>
