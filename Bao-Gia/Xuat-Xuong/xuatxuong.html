@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chứng nhận xuất xưởng</title>
+  <link rel="stylesheet" href="xuatxuong.css">
+</head>
+<body>
+  <div class="toolbar">
+    <button type="button" id="btnXuatPDF">⇩ XUẤT PDF</button>
+    <button type="button" onclick="window.print()">▤ IN PHIẾU</button>
+  </div>
+
+  <main id="vungXuatXuong" class="page-wrap">
+    <section class="certificate" id="phieuXuatXuong">
+      <div class="top-accent" aria-hidden="true"></div>
+      <header class="header">
+        <div class="logo-area">
+          <img src="../images/logo1.png" alt="Logo công ty" class="company-logo" data-image="logo">
+        </div>
+
+        <div class="company-vn">
+          <strong>CÔNG TY CỔ PHẦN THIẾT BỊ XÂY DỰNG<br>ĐÔNG DƯƠNG</strong>
+          <p>20B Đại Lộ Bình Dương, Tổ 10, Khu Phố Đông Nhì,<br>Phường Lái Thiêu, TP.HCM</p>
+          <div class="company-contact">
+            <span><b>Mã số thuế:</b> 3702 433 881</span>
+            <span><b>Điện thoại:</b> 0986 007 646</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="certificate-title">
+        <div class="title-main">
+          <div class="title-kicker">QUALITY &amp; PRODUCTION CERTIFICATE</div>
+          <h1>CHỨNG NHẬN XUẤT XƯỞNG</h1>
+          <div class="title-rule"><span></span></div>
+          <div class="date-line">
+            <input id="ngayLap" class="date-input" aria-label="Ngày lập chứng nhận">
+          </div>
+          <div class="contract">( KH: 145-ISO-2025 )</div>
+        </div>
+        <div class="number-grid" aria-label="Thông tin số chứng nhận">
+          <div class="book-number">
+            <label for="quyenSo">Quyển số :</label>
+            <input id="quyenSo" value="03" aria-label="Quyển số">
+          </div>
+          <div class="document-number">
+            <label for="soChungTu">Số chứng từ xuất xưởng :</label>
+            <input id="soChungTu" value="1803" aria-label="Số chứng từ xuất xưởng">
+          </div>
+        </div>
+      </section>
+
+      <section class="customer-panel">
+        <div class="section-heading"><span class="section-index">01</span><div><strong>THÔNG TIN ĐƠN VỊ NHẬN HÀNG</strong><small>CUSTOMER INFORMATION</small></div></div>
+        <div class="customer-info">
+        <div class="info-row customer-row">
+          <span class="info-icon" aria-hidden="true">▣</span>
+          <label class="info-label" for="khachHang">Giấy chứng nhận cấp cho :</label>
+          <input id="khachHang" class="editable customer-input" value="QUÝ KHÁCH HÀNG">
+        </div>
+        <div class="info-row">
+          <span class="info-icon" aria-hidden="true">⌖</span>
+          <label class="info-label" for="diaChi">Địa chỉ :</label>
+          <input id="diaChi" class="editable address-input" value="20B Đại Lộ Bình Dương, Tổ 10, Khu Phố Đông Nhì, Phường Lái Thiêu, TP.HCM">
+        </div>
+        <div class="info-row phone-row">
+          <span class="info-icon" aria-hidden="true">☎</span>
+          <label class="info-label" for="dienThoai">Điện thoại liên hệ :</label>
+          <input id="dienThoai" class="editable phone-input" value="0986.007.646">
+        </div>
+        </div>
+      </section>
+
+      <div class="section-caption">
+        <span class="section-index">02</span>
+        <span class="caption-mark">◆</span>
+        <strong>Thông tin lô sản phẩm xuất xưởng</strong>
+        <em>( Product batch information )</em> :
+      </div>
+
+      <table class="product-table">
+        <colgroup>
+          <col class="col-stt"><col class="col-name"><col class="col-unit">
+          <col class="col-qty"><col class="col-export"><col class="col-standard">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>TT</th>
+            <th>Tên Hàng &amp; Quy Cách</th>
+            <th>ĐVT</th>
+            <th>Số Lượng</th>
+            <th>Thực xuất</th>
+            <th>Tiêu Chuẩn</th>
+          </tr>
+          <tr class="english-head">
+            <th>(No.)</th>
+            <th><em>( Description )</em></th>
+            <th><em>(Unit)</em></th>
+            <th><em>(Quantity)</em></th>
+            <th><em>(Export)</em></th>
+            <th><em>(Standard)</em></th>
+          </tr>
+        </thead>
+        <tbody id="danhSachHang" data-role="danhSachHang">
+          <tr><td colspan="6" class="empty-row">Đang chờ dữ liệu hàng hóa...</td></tr>
+        </tbody>
+      </table>
+
+      <section class="details">
+        <div class="section-heading"><span class="section-index">03</span><div><strong>THÔNG TIN XUẤT XƯỞNG &amp; GIAO HÀNG</strong><small>FACTORY &amp; DELIVERY DETAILS</small></div></div>
+        <div class="detail-row">
+          <span>Thời gian xuất xưởng <em>( Factory time )</em> :</span>
+          <input id="ngayXuatXuong" class="date-input detail-value">
+        </div>
+        <div class="detail-row production-row">
+          <span>Sản xuất tại <em>( produced at )</em> :</span>
+          <strong>CÔNG TY CỔ PHẦN THIẾT BỊ XÂY DỰNG ĐÔNG DƯƠNG</strong>
+        </div>
+        <div class="detail-row delivery-row">
+          <span>Phiếu giao hàng số <em>( Delivery note number )</em> :</span>
+          <input id="soPhieuGiao" class="editable delivery-input" value="DD-13346">
+          <span class="delivery-date-label">Phát hành</span>
+          <input id="ngayGiaoHang" class="date-input delivery-date">
+        </div>
+        <div class="detail-row">
+          <span>Lô gỗ sản phẩm <em>(Product logo)</em> :</span>
+          <span class="detail-value">Được thể hiện trên hoá đơn điện tử doanh nghiệp</span>
+        </div>
+        <div class="detail-row last-detail">
+          <span>Giấy chứng nhận xuất xưởng chỉ cấp (01) lần và kèm theo phiếu xuất hàng</span>
+          <input id="ngayCap" class="date-input issue-date">
+        </div>
+      </section>
+
+      <footer class="signature">
+        <strong class="signature-company">CÔNG TY CỔ PHẦN THIẾT BỊ XÂY DỰNG ĐÔNG DƯƠNG</strong>
+        <em>( Ký, đóng dấu, ghi rõ họ tên )</em>
+        <div class="seal-area">
+          <img src="../images/Chu-ky.png" alt="Con dấu công ty" class="company-seal" data-image="conDau">
+        </div>
+        <div class="director">Giám đốc : <strong>Đỗ Anh Dũng</strong></div>
+      </footer>
+      <div class="bottom-line"><span>ĐÔNG DƯƠNG</span><span>CHẤT LƯỢNG · UY TÍN · ĐỒNG HÀNH</span></div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="../Don-Hang/PDF/PDFChung.js"></script>
+  <script src="xuatxuong.js"></script>
+</body>
+</html>

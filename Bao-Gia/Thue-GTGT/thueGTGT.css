@@ -1,0 +1,778 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 18px;
+  background: #eeeeee;
+  color: #111;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 14px;
+}
+
+.thanh-cong-cu {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 auto 16px;
+}
+
+.thanh-cong-cu button {
+  border: 0;
+  border-radius: 4px;
+  padding: 10px 18px;
+  background: #174f8b;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.thanh-cong-cu button:hover {
+  background: #103b69;
+}
+
+.khung-hoa-don {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  padding: 10mm;
+  background: #fff;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.15);
+}
+
+.hoa-don {
+  position: relative;
+  min-height: 277mm;
+  padding: 4mm;
+  border: 1px solid #777;
+  background: #fff;
+}
+
+.dau-trang {
+  display: grid;
+  grid-template-columns: 25% 1fr 20%;
+  align-items: start;
+  gap: 8px;
+  min-height: 29mm;
+  padding: 2mm 1mm 4mm;
+  border-bottom: 2px solid #444;
+}
+
+.khu-vuc-logo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+}
+
+.khu-vuc-logo img {
+  display: block;
+  width: 100%;
+  max-width: 42mm;
+  max-height: 25mm;
+  object-fit: contain;
+}
+
+.tieu-de {
+  text-align: center;
+  padding-top: 1mm;
+}
+
+.tieu-de h1 {
+  margin: 0 0 2mm;
+  color: #c40000;
+  font-size: 21px;
+  line-height: 1.15;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.phu-de {
+  margin-bottom: 2mm;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.ngay-lap,
+.ma-cqt {
+  margin-top: 1mm;
+  font-size: 12px;
+}
+
+.thong-tin-hoa-don {
+  padding-top: 3mm;
+  text-align: right;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.thong-tin-hoa-don > div + div {
+  margin-top: 2mm;
+}
+
+.so-hoa-don {
+  color: #c40000;
+  font-size: 18px;
+}
+
+.thong-tin-ban,
+.thong-tin-mua {
+  padding: 3mm 2mm;
+  border-bottom: 1px solid #777;
+  line-height: 1.45;
+}
+
+.thong-tin-ban p,
+.thong-tin-mua p {
+  margin: 1.2mm 0;
+}
+
+.ten-cong-ty {
+  color: #c40000;
+}
+
+.dong-thanh-toan {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2mm;
+  padding-right: 170px;
+  box-sizing: border-box;
+}
+
+.bang-hang {
+  width: 100%;
+  margin-top: 3mm;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.bang-hang th,
+.bang-hang td {
+  border: 1px solid #333;
+  padding: 5px 4px;
+  vertical-align: middle;
+}
+
+.bang-hang thead th {
+  text-align: center;
+  font-weight: bold;
+}
+
+.bang-hang tbody td {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.bang-hang tbody td:nth-child(2) {
+  text-align: left;
+}
+
+.bang-hang .cot-stt {
+  width: 7%;
+}
+.bang-hang .cot-dvt {
+  width: 9%;
+}
+.bang-hang .cot-sl {
+  width: 11%;
+}
+.bang-hang .cot-gia {
+  width: 17%;
+}
+.bang-hang .cot-tien {
+  width: 19%;
+}
+
+.dong-ky-hieu th {
+  font-size: 12px;
+  font-weight: normal;
+}
+
+.khu-vuc-tong {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 12px;
+  align-items: start;
+  padding: 3mm 2mm 1mm;
+}
+
+.thue-suat {
+  padding-top: 2mm;
+}
+
+.cac-khoan-tien > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 1.5mm 0;
+}
+
+.cac-khoan-tien > div span {
+  min-width: 34%;
+  text-align: right;
+}
+
+.tong-cong {
+  font-weight: bold;
+}
+
+.bang-chu {
+  margin: 3mm 2mm;
+  padding-bottom: 3mm;
+  border-bottom: 1px dotted #333;
+  line-height: 1.5;
+}
+
+.chu-ky {
+  display: flex;
+  justify-content: space-between;
+  min-height: 19mm;
+  padding: 1mm 8mm;
+  text-align: center;
+}
+
+.chu-ky > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.chu-ky em {
+  font-size: 12px;
+}
+
+.trang-thai-hoa-don {
+  width: fit-content;
+  max-width: 85%;
+  margin: 0 auto ;
+   margin-top: -20mm;
+  padding: 2mm 8mm;
+  border: 1px solid #d77;
+  color: #d77;
+  text-align: center;
+  opacity: 0.78;
+}
+
+.trang-thai-hoa-don strong,
+.trang-thai-hoa-don span {
+  display: block;
+}
+
+.trang-thai-hoa-don strong {
+  font-size: 19px;
+}
+
+.trang-thai-hoa-don span {
+  font-size: 15px;
+}
+
+.chan-trang {
+  position: absolute;
+  right: 4mm;
+  bottom: 4mm;
+  left: 4mm;
+  text-align: center;
+  font-size: 10px;
+  font-style: italic;
+  line-height: 1.35;
+}
+
+.chan-trang p {
+  margin: 1mm 0;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  body {
+    padding: 0;
+    background: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .thanh-cong-cu {
+    display: none !important;
+  }
+
+  .khung-hoa-don {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0;
+    padding: 7mm;
+    box-shadow: none;
+  }
+
+  .hoa-don {
+    min-height: 283mm;
+  }
+}
+
+@media screen and (max-width: 700px) {
+  body {
+    padding: 8px;
+  }
+
+  .khung-hoa-don {
+    width: 100%;
+    min-height: auto;
+    padding: 8px;
+    overflow-x: auto;
+  }
+
+  .hoa-don {
+    width: 760px;
+    min-height: 950px;
+    padding: 12px;
+  }
+
+  .thanh-cong-cu button {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+}
+/* BỐ TRÍ THUẾ SUẤT VÀ TIỀN THUẾ */
+.khu-vuc-tong {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(3, auto);
+  column-gap: 12px;
+  row-gap: 2px !important;
+  align-items: center;
+}
+
+/* Thuế suất */
+.khu-vuc-tong .thue-suat {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: center;
+  line-height: 1.3;
+}
+
+/* Cho các dòng tiền tham gia cùng lưới */
+.khu-vuc-tong .cac-khoan-tien {
+  display: contents !important;
+}
+
+/* Cộng tiền hàng */
+.khu-vuc-tong .cac-khoan-tien > div:nth-child(1) {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+/* Tiền thuế GTGT */
+.khu-vuc-tong .cac-khoan-tien > div:nth-child(2) {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+/* Tổng cộng */
+.khu-vuc-tong .cac-khoan-tien > div:nth-child(3) {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+/* Khoảng cách từng dòng tiền */
+.khu-vuc-tong .cac-khoan-tien > div {
+  margin: 0 !important;
+  line-height: 1.3 !important;
+  padding: 4px 0 !important;
+}
+/* Điều chỉnh khoảng cách dòng khu vực tổng tiền */
+.khu-vuc-tong .thue-suat,
+.khu-vuc-tong .cac-khoan-tien > div {
+  line-height: 1, 3 !important;
+}
+
+/* CĂN GIỮA CỘT STT */
+table th:nth-child(1),
+table td:nth-child(1) {
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+/* CĂN GIỮA CỘT DVT */
+table th:nth-child(3),
+table td:nth-child(3) {
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+/* CĂN GIỮA CỘT SỐ LƯỢNG */
+table th:nth-child(4),
+table td:nth-child(4) {
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+/* TĂNG KÍCH THƯỚC CHỮ NGÀY THÁNG */
+[data-field="ngayLap"] {
+  font-size: 16px !important;
+  font-weight: bold !important;
+  line-height: 1.3;
+}
+
+
+/* =========================================================
+   MOBILE: hóa đơn và bảng co vừa khít chiều rộng điện thoại.
+   Chỉ áp dụng trên màn hình; PDF sẽ bật .pdf-export-mode
+   để dựng lại đúng khổ A4 như bố cục hiện tại.
+   ========================================================= */
+@media screen and (max-width: 700px) {
+  body { padding: 8px 5px; }
+
+  .thanh-cong-cu { flex-wrap: wrap; gap: 8px; }
+  .thanh-cong-cu button { padding: 9px 12px; font-size: 12px; }
+
+  .khung-hoa-don {
+    width: 100%;
+    min-height: 0;
+    margin: 0 auto;
+    padding: 5px;
+    overflow: hidden;
+  }
+
+  .hoa-don {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 7px 6px 105px;
+    overflow: hidden;
+  }
+
+  .dau-trang {
+    grid-template-columns: minmax(0, 23%) minmax(0, 1fr);
+    gap: 5px;
+    min-height: 0;
+    padding: 2mm 0 3mm;
+  }
+  .khu-vuc-logo { min-width: 0; align-items: center; }
+  .khu-vuc-logo img {
+    width: 100%;
+    max-width: 100%;
+    max-height: 21mm;
+  }
+  .tieu-de {
+    min-width: 0;
+    grid-column: 2;
+    grid-row: 1;
+    padding-top: 0;
+    text-align: center;
+  }
+  .tieu-de h1 {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: clamp(13px, 3.7vw, 19px);
+    line-height: 1.12;
+    margin-bottom: 1mm;
+  }
+  .phu-de { font-size: clamp(8px, 2.4vw, 11px); line-height: 1.15; }
+  .ngay-lap, .ma-cqt { font-size: clamp(8px, 2.4vw, 10px); overflow-wrap: anywhere; }
+
+  .thong-tin-hoa-don {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2mm 5mm;
+    padding-top: 2mm;
+    text-align: left;
+    white-space: normal;
+    font-size: 10px;
+  }
+  .thong-tin-hoa-don > div + div { margin-top: 0; }
+  .so-hoa-don { font-size: 14px; }
+
+  .thong-tin-ban, .thong-tin-mua {
+    padding: 2mm 1mm;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+    font-size: clamp(10px, 2.7vw, 12px);
+  }
+  .thong-tin-ban p, .thong-tin-mua p { margin: 1.3mm 0; }
+
+  .dong-thanh-toan {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5mm;
+    padding-right: 0;
+    margin-top: 2mm;
+    overflow-wrap: anywhere;
+  }
+
+  .bang-hang {
+    width: 100%;
+    max-width: 100%;
+    table-layout: fixed;
+    margin-top: 2mm;
+    font-size: clamp(8px, 2.35vw, 10px);
+  }
+  .bang-hang th, .bang-hang td {
+    min-width: 0;
+    padding: 4px 2px;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+  .bang-hang .cot-stt { width: 7%; }
+  .bang-hang .cot-dvt { width: 11%; }
+  .bang-hang .cot-sl { width: 13%; }
+  .bang-hang .cot-gia { width: 19%; }
+  .bang-hang .cot-tien { width: 20%; }
+  .bang-hang th:nth-child(2), .bang-hang td:nth-child(2) { width: 30%; }
+  .dong-ky-hieu th { font-size: 8px; }
+
+  .khu-vuc-tong {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    column-gap: 5px;
+    padding: 2mm 1mm 1mm;
+    font-size: clamp(9px, 2.5vw, 11px);
+  }
+  .khu-vuc-tong .thue-suat { min-width: 0; overflow-wrap: anywhere; }
+  .khu-vuc-tong .cac-khoan-tien > div {
+    min-width: 0;
+    gap: 4px;
+    align-items: flex-start;
+    padding: 3px 0 !important;
+    line-height: 1.2 !important;
+  }
+  .khu-vuc-tong .cac-khoan-tien > div strong {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .khu-vuc-tong .cac-khoan-tien > div span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 9px;
+  }
+
+  .bang-chu {
+    margin: 2mm 1mm;
+    padding-bottom: 2mm;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+    font-size: 10px;
+  }
+  .chu-ky { min-height: 17mm; padding: 1mm 2mm; gap: 8px; font-size: 10px; }
+  .chu-ky > div { min-width: 0; }
+  .chu-ky em { font-size: 9px; }
+
+  .trang-thai-hoa-don {
+    max-width: 92%;
+    margin: 0 auto;
+    margin-top: 1mm;
+    padding: 2mm 3mm;
+  }
+  .trang-thai-hoa-don strong { font-size: clamp(12px, 3.5vw, 17px); }
+  .trang-thai-hoa-don span { font-size: clamp(10px, 2.8vw, 13px); }
+
+  .chan-trang {
+    right: 3mm;
+    bottom: 3mm;
+    left: 3mm;
+    font-size: 8px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* =========================================================
+   PDF EXPORT MODE: khôi phục kích thước A4 trên cả điện thoại.
+   ========================================================= */
+@media screen {
+  #khungHoaDon.pdf-export-mode {
+    width: 210mm !important;
+    min-height: 297mm !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 7mm !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+  }
+  #khungHoaDon.pdf-export-mode .hoa-don {
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 283mm !important;
+    padding: 4mm !important;
+    overflow: visible !important;
+  }
+  #khungHoaDon.pdf-export-mode .dau-trang {
+    display: grid !important;
+    grid-template-columns: 25% 1fr 20% !important;
+    gap: 8px !important;
+    min-height: 29mm !important;
+    padding: 2mm 1mm 4mm !important;
+  }
+  #khungHoaDon.pdf-export-mode .khu-vuc-logo {
+    grid-column: auto !important;
+    grid-row: auto !important;
+    align-items: flex-start !important;
+  }
+  #khungHoaDon.pdf-export-mode .khu-vuc-logo img {
+    width: 100% !important;
+    max-width: 42mm !important;
+    max-height: 25mm !important;
+  }
+  #khungHoaDon.pdf-export-mode .tieu-de {
+    grid-column: auto !important;
+    grid-row: auto !important;
+    padding-top: 1mm !important;
+  }
+  #khungHoaDon.pdf-export-mode .tieu-de h1 {
+    white-space: nowrap !important;
+    font-size: 21px !important;
+  }
+  #khungHoaDon.pdf-export-mode .phu-de { font-size: 13px !important; }
+  #khungHoaDon.pdf-export-mode .ngay-lap,
+  #khungHoaDon.pdf-export-mode .ma-cqt { font-size: 12px !important; }
+  #khungHoaDon.pdf-export-mode .thong-tin-hoa-don {
+    display: block !important;
+    grid-column: auto !important;
+    grid-row: auto !important;
+    padding-top: 3mm !important;
+    text-align: right !important;
+    font-size: 12px !important;
+    white-space: nowrap !important;
+  }
+  #khungHoaDon.pdf-export-mode .thong-tin-hoa-don > div + div { margin-top: 2mm !important; }
+  #khungHoaDon.pdf-export-mode .so-hoa-don { font-size: 18px !important; }
+
+  #khungHoaDon.pdf-export-mode .thong-tin-ban,
+  #khungHoaDon.pdf-export-mode .thong-tin-mua {
+    padding: 3mm 2mm !important;
+    line-height: 1.45 !important;
+    font-size: 14px !important;
+  }
+  #khungHoaDon.pdf-export-mode .dong-thanh-toan {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin-top: 2mm !important;
+    padding-right: 170px !important;
+  }
+
+  #khungHoaDon.pdf-export-mode .bang-hang {
+    width: 100% !important;
+    max-width: none !important;
+    table-layout: fixed !important;
+    margin-top: 3mm !important;
+    font-size: 14px !important;
+  }
+  #khungHoaDon.pdf-export-mode .bang-hang th,
+  #khungHoaDon.pdf-export-mode .bang-hang td {
+    padding: 5px 4px !important;
+    font-size: 14px !important;
+  }
+  #khungHoaDon.pdf-export-mode .dong-ky-hieu th { font-size: 12px !important; }
+
+  #khungHoaDon.pdf-export-mode .khu-vuc-tong {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    grid-template-rows: repeat(3, auto) !important;
+    column-gap: 12px !important;
+    row-gap: 2px !important;
+    padding: 3mm 2mm 1mm !important;
+    font-size: 14px !important;
+  }
+  #khungHoaDon.pdf-export-mode .khu-vuc-tong .thue-suat {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+  }
+  #khungHoaDon.pdf-export-mode .khu-vuc-tong .cac-khoan-tien {
+    display: contents !important;
+  }
+  #khungHoaDon.pdf-export-mode .khu-vuc-tong .cac-khoan-tien > div {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    margin: 0 !important;
+    padding: 4px 0 !important;
+    line-height: 1.3 !important;
+  }
+  #khungHoaDon.pdf-export-mode .khu-vuc-tong .cac-khoan-tien > div:nth-child(1) { grid-column: 2 !important; grid-row: 1 !important; }
+  #khungHoaDon.pdf-export-mode .khu-vuc-tong .cac-khoan-tien > div:nth-child(2) { grid-column: 2 !important; grid-row: 2 !important; }
+  #khungHoaDon.pdf-export-mode .khu-vuc-tong .cac-khoan-tien > div:nth-child(3) { grid-column: 2 !important; grid-row: 3 !important; }
+  #khungHoaDon.pdf-export-mode .khu-vuc-tong .cac-khoan-tien > div span { min-width: 34% !important; font-size: 14px !important; }
+
+  #khungHoaDon.pdf-export-mode .bang-chu {
+    margin: 3mm 2mm !important;
+    padding-bottom: 3mm !important;
+    line-height: 1.5 !important;
+    font-size: 14px !important;
+  }
+  #khungHoaDon.pdf-export-mode .chu-ky {
+    display: flex !important;
+    justify-content: space-between !important;
+    min-height: 19mm !important;
+    padding: 1mm 8mm !important;
+  }
+  #khungHoaDon.pdf-export-mode .chu-ky em { font-size: 12px !important; }
+  #khungHoaDon.pdf-export-mode .trang-thai-hoa-don {
+    width: fit-content !important;
+    max-width: 85% !important;
+    margin: 0 auto !important;
+    margin-top: -20mm !important;
+    padding: 2mm 8mm !important;
+  }
+  #khungHoaDon.pdf-export-mode .trang-thai-hoa-don strong { font-size: 19px !important; }
+  #khungHoaDon.pdf-export-mode .trang-thai-hoa-don span { font-size: 15px !important; }
+  #khungHoaDon.pdf-export-mode .chan-trang {
+    right: 4mm !important;
+    bottom: 4mm !important;
+    left: 4mm !important;
+    font-size: 10px !important;
+  }
+}
+
+
+/* =========================================================
+   ĐIỀU CHỈNH RIÊNG ĐỘ RỘNG CỘT KHI XUẤT PDF A4
+   Tổng tỷ lệ = 100%:
+   STT 6% | Tên hàng 43% | ĐVT 9% | Số lượng 10%
+   Đơn giá 15% | Thành tiền 17%
+   Không ảnh hưởng đến bảng hiển thị trên điện thoại.
+   ========================================================= */
+@media screen {
+  #khungHoaDon.pdf-export-mode .bang-hang {
+    width: 100% !important;
+    table-layout: fixed !important;
+  }
+
+  #khungHoaDon.pdf-export-mode .bang-hang th:nth-child(1),
+  #khungHoaDon.pdf-export-mode .bang-hang td:nth-child(1) {
+    width: 6% !important;
+  }
+
+  #khungHoaDon.pdf-export-mode .bang-hang th:nth-child(2),
+  #khungHoaDon.pdf-export-mode .bang-hang td:nth-child(2) {
+    width: 39% !important;
+  }
+
+  #khungHoaDon.pdf-export-mode .bang-hang th:nth-child(3),
+  #khungHoaDon.pdf-export-mode .bang-hang td:nth-child(3) {
+    width: 11% !important;
+  }
+
+  #khungHoaDon.pdf-export-mode .bang-hang th:nth-child(4),
+  #khungHoaDon.pdf-export-mode .bang-hang td:nth-child(4) {
+    width: 11% !important;
+  }
+
+  #khungHoaDon.pdf-export-mode .bang-hang th:nth-child(5),
+  #khungHoaDon.pdf-export-mode .bang-hang td:nth-child(5) {
+    width: 16% !important;
+  }
+
+  #khungHoaDon.pdf-export-mode .bang-hang th:nth-child(6),
+  #khungHoaDon.pdf-export-mode .bang-hang td:nth-child(6) {
+    width: 17% !important;
+  }
+}
